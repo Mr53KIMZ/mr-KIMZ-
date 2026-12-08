@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10142b">
+  <title>Bag Reveal Login</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #171a35;
+  --muted: #777d9b;
+  --purple: #7068f5;
+  --pink: #a78bfa;
+  --line: #e9eaf4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background: #10142b;
+}
+button, input { font: inherit; }
+.page {
+  min-height: 100vh; display: grid; place-items: center; padding: 34px 18px;
+  position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 15% 15%, #29275b 0, transparent 38%),
+              radial-gradient(ellipse at 90% 85%, #253d65 0, transparent 35%),
+              #10142b;
+}
+.ambient { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .45; pointer-events: none; }
+.ambient-one { width: 240px; height: 240px; border: 1px solid #7774ff; top: 8%; right: 9%; }
+.ambient-two { width: 130px; height: 130px; background: #554cc7; bottom: 7%; left: 7%; filter: blur(65px); }
+.login-stage {
+  width: min(1100px, 100%); min-height: 690px; position: relative; z-index: 1;
+  border: 1px solid rgba(255,255,255,.13); border-radius: 30px;
+  background: rgba(255,255,255,.97); box-shadow: 0 35px 100px rgba(0,0,0,.38);
+  padding: 27px 42px 20px; overflow: hidden;
+}
+.brand { display: flex; align-items: center; gap: 10px; font: 800 14px Manrope,sans-serif; letter-spacing: 2px; }
+.brand-mark { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: white; background: linear-gradient(135deg,#8177ff,#a58bff); font-size: 19px; }
+.brand-light { color: #8279ef; }
+.stage-content { min-height: 570px; display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 22px; }
+.intro { padding: 20px 0 30px 10px; }
+.eyebrow { color: #8178ef; font-weight: 700; font-size: 11px; letter-spacing: 3px; }
+h1 { font: 800 clamp(36px,4.3vw,56px)/1.12 Manrope,sans-serif; letter-spacing: -2px; margin: 16px 0; }
+h1 span { color: #8178ef; }
+.intro-copy { color: var(--muted); line-height: 1.7; max-width: 310px; }
+.replay-button { margin-top: 25px; padding: 10px 15px; border: 1px solid #e4e3fb; border-radius: 10px; color: #6e66df; background: #f7f6ff; cursor: pointer; font-size: 12px; font-weight: 700; }
+.replay-button:hover { background: #eeecff; }
+.reveal-area { min-height: 535px; position: relative; display: grid; place-items: center; perspective: 1000px; }
+.login-card {
+  width: min(390px, 100%); padding: 31px 30px 22px; border: 1px solid #eeeff7; border-radius: 22px;
+  background: white; box-shadow: 0 22px 60px rgba(47,47,100,.13);
+  opacity: 0; transform: translateY(28px) scale(.94);
+  animation: cardReveal .8s cubic-bezier(.2,.8,.2,1) 2.45s forwards;
+}
+.card-heading { text-align: center; margin-bottom: 25px; }
+.avatar { width: 42px; height: 42px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 14px; color: white; background: linear-gradient(135deg,#776df5,#a18aff); }
+.card-heading h2 { margin: 0 0 6px; font: 800 23px Manrope,sans-serif; }
+.card-heading p { color: var(--muted); font-size: 12px; margin: 0; }
+form label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.input-wrap { height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 18px; transition: .2s; }
+.input-wrap:focus-within { border-color: #9189f8; box-shadow: 0 0 0 3px rgba(129,120,239,.12); }
+.field-icon { color: #969bb3; font-size: 17px; }
+.input-wrap input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+.input-wrap input::placeholder { color: #b2b6c8; }
+.password-label { display: flex; justify-content: space-between; align-items: center; }
+.password-label a, .signup a { color: #776df0; text-decoration: none; font-size: 11px; font-weight: 700; }
+.toggle-password { border: 0; padding: 4px; color: #7771db; background: transparent; cursor: pointer; font-size: 11px; font-weight: 700; }
+.remember { display: flex !important; align-items: center; gap: 8px; color: #777d96; font-weight: 500 !important; margin: -2px 0 18px !important; }
+.remember input { accent-color: #786ef0; }
+.submit-button { width: 100%; height: 49px; border: 0; border-radius: 11px; color: white; background: linear-gradient(100deg,#7068ed,#9382fa); box-shadow: 0 9px 20px rgba(112,104,237,.25); cursor: pointer; font-weight: 700; }
+.submit-button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.submit-button span { float: right; margin-right: 13px; font-size: 18px; line-height: 15px; }
+.signup { margin: 19px 0 0; text-align: center; color: var(--muted); font-size: 11px; }
+.form-message { min-height: 15px; text-align: center; color: #4b9b76; font-size: 11px; margin: 10px 0 0; }
+.bag-scene {
+  position: absolute; z-index: 5; width: 210px; height: 310px; left: 50%; top: 50%;
+  transform: translate(-50%,-43%); display: flex; justify-content: center; align-items: flex-end;
+  animation: bagLift 2.35s cubic-bezier(.6,0,.35,1) .25s forwards;
+}
+.shopping-bag {
+  position: absolute; bottom: 8px; width: 164px; height: 177px; border-radius: 8px 8px 13px 13px;
+  background: linear-gradient(145deg,#8178f4,#5b52d4); box-shadow: 0 20px 28px rgba(61,54,166,.25);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; color: white;
+}
+.shopping-bag::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.24); border-radius: 5px; }
+.bag-fold { position: absolute; top: 0; left: 0; width: 100%; height: 23px; background: #9c94ff; border-radius: 8px 8px 2px 2px; }
+.bag-logo { font-size: 32px; margin-top: 15px; }
+.bag-name { text-align: center; font: 800 12px/1.25 Manrope,sans-serif; letter-spacing: 2px; }
+.bag-handle { position: absolute; z-index: 0; top: 69px; width: 72px; height: 61px; border: 9px solid #4f48b9; border-bottom: 0; border-radius: 42px 42px 0 0; }
+.hand { position: absolute; z-index: 3; top: -9px; left: 50%; width: 135px; transform: translateX(-35%) rotate(-8deg); filter: drop-shadow(0 5px 3px rgba(65,45,55,.12)); }
+.spark { position: absolute; color: #8b80fa; font-size: 23px; opacity: 0; animation: sparkle .5s ease 2.25s forwards; }
+.spark-a { top: 145px; left: 4px; }
+.spark-b { top: 190px; right: 0; animation-delay: 2.45s; }
+footer { text-align: center; color: #a0a3b6; font-size: 10px; padding-top: 8px; }
+@keyframes bagLift {
+  0% { transform: translate(-50%,-43%) rotate(0); }
+  12% { transform: translate(-50%,-43%) rotate(-3deg); }
+  28% { transform: translate(-50%,-43%) rotate(3deg); }
+  42% { transform: translate(-50%,-43%) rotate(-2deg); }
+  100% { transform: translate(-50%,-190%) rotate(-7deg); opacity: 0; }
+}
+@keyframes cardReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes sparkle { to { opacity: 1; transform: scale(1.2) rotate(20deg); } }
+@media (max-width: 760px) {
+  .page { padding: 14px; }
+  .login-stage { padding: 22px 20px 17px; border-radius: 23px; }
+  .stage-content { grid-template-columns: 1fr; gap: 0; padding-top: 16px; }
+  .intro { text-align: center; padding: 7px 0 0; }
+  h1 { font-size: 36px; }
+  .intro-copy { margin: 0 auto; font-size: 13px; }
+  .replay-button { margin-top: 13px; }
+  .reveal-area { min-height: 465px; }
+  .login-card { width: min(390px, 100%); padding: 25px 22px 17px; }
+  .bag-scene { transform: translate(-50%,-43%) scale(.88); animation-name: bagLiftMobile; }
+  @keyframes bagLiftMobile {
+    0% { transform: translate(-50%,-43%) scale(.88) rotate(0); }
+    12% { transform: translate(-50%,-43%) scale(.88) rotate(-3deg); }
+    28% { transform: translate(-50%,-43%) scale(.88) rotate(3deg); }
+    42% { transform: translate(-50%,-43%) scale(.88) rotate(-2deg); }
+    100% { transform: translate(-50%,-190%) scale(.88) rotate(-7deg); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; }
+  .login-card { opacity: 1; transform: none; }
+  .bag-scene { display: none; }
+}
+
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <section class="login-stage" aria-label="Animated login">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <span>ACCESS<span class="brand-light">POINT</span></span>
+      </div>
+
+      <div class="stage-content">
+        <div class="intro">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1>Your next chapter<br><span>starts here.</span></h1>
+          <p class="intro-copy">Sign in to continue to your personal space.</p>
+          <button class="replay-button" id="replayButton" type="button">↻ Replay animation</button>
+        </div>
+
+        <div class="reveal-area" id="revealArea">
+          <div class="login-card" id="loginCard">
+            <div class="card-heading">
+              <div class="avatar">✦</div>
+              <h2>Welcome back</h2>
+              <p>Enter your details to sign in</p>
+            </div>
+
+            <form id="loginForm">
+              <label for="email">Email address</label>
+              <div class="input-wrap">
+                <span class="field-icon">✉</span>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+              </div>
+
+              <div class="password-label">
+                <label for="password">Password</label>
+                <a href="#" id="forgotLink">Forgot password?</a>
+              </div>
+              <div class="input-wrap">
+                <span class="field-icon">⌑</span>
+                <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+                <button class="toggle-password" id="togglePassword" type="button" aria-label="Show password">Show</button>
+              </div>
+
+              <label class="remember">
+                <input type="checkbox" name="remember">
+                <span>Remember me</span>
+              </label>
+
+              <button class="submit-button" type="submit">Sign in <span>→</span></button>
+              <p class="signup">Don't have an account? <a href="#" id="signupLink">Create one</a></p>
+              <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <!-- Decorative bag and hand: the bag is pulled upward to reveal the form. -->
+          <div class="bag-scene" id="bagScene" aria-hidden="true">
+            <svg class="hand" viewBox="0 0 180 220" role="img">
+              <defs>
+                <linearGradient id="skin" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ffd0ad"/>
+                  <stop offset="1" stop-color="#d98f70"/>
+                </linearGradient>
+              </defs>
+              <!-- forearm and palm -->
+              <path d="M82 218 C78 190 76 165 82 145 C87 128 98 116 110 111
+                       C120 107 129 111 131 120 C134 130 124 139 116 146
+                       L107 158 C120 151 132 145 143 147 C153 149 156 160 149 168
+                       L128 189 C121 197 119 207 120 220 Z" fill="url(#skin)" stroke="#bd755e" stroke-width="2"/>
+              <!-- fingers gripping the handle -->
+              <path d="M105 128 C94 117 87 105 89 94 C91 85 101 82 107 90
+                       L124 111 C130 119 126 129 117 134" fill="url(#skin)" stroke="#bd755e" stroke-width="2"/>
+              <path d="M120 119 C113 106 111 94 117 88 C123 82 132 86 135 95
+                       L143 120" fill="url(#skin)" stroke="#bd755e" stroke-width="2"/>
+              <path d="M140 128 C135 116 137 105 145 102 C153 100 159 107 159 117
+                       L157 145" fill="url(#skin)" stroke="#bd755e" stroke-width="2"/>
+              <path d="M94 151 C103 145 112 142 120 143" fill="none" stroke="#c77d65" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+
+            <div class="bag-handle"></div>
+            <div class="shopping-bag">
+              <div class="bag-fold"></div>
+              <div class="bag-logo">✦</div>
+              <div class="bag-name">YOUR<br>SPACE</div>
+            </div>
+            <span class="spark spark-a">✦</span>
+            <span class="spark spark-b">✧</span>
+          </div>
+        </div>
+      </div>
+      <footer>© 2026 AccessPoint · Secure sign-in experience</footer>
+    </section>
+  </main>
+  <script>
+const loginForm = document.getElementById('loginForm');
+const formMessage = document.getElementById('formMessage');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
+const replayButton = document.getElementById('replayButton');
+const revealArea = document.getElementById('revealArea');
+
+togglePassword.addEventListener('click', () => {
+  const showing = passwordInput.type === 'text';
+  passwordInput.type = showing ? 'password' : 'text';
+  togglePassword.textContent = showing ? 'Show' : 'Hide';
+  togglePassword.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+});
+
+loginForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!loginForm.reportValidity()) return;
+
+  // Demo only: connect this form to your server/API for real authentication.
+  const email = document.getElementById('email').value.trim();
+  formMessage.textContent = `Demo sign-in submitted for ${email}. Connect a backend to authenticate users.`;
+});
+
+document.getElementById('forgotLink').addEventListener('click', (event) => {
+  event.preventDefault();
+  formMessage.textContent = 'Password reset can be connected to your email service.';
+});
+
+document.getElementById('signupLink').addEventListener('click', (event) => {
+  event.preventDefault();
+  formMessage.textContent = 'You can connect this link to your registration page.';
+});
+
+replayButton.addEventListener('click', () => {
+  const oldBag = revealArea.querySelector('.bag-scene');
+  const oldCard = document.getElementById('loginCard');
+  const newBag = oldBag.cloneNode(true);
+  oldBag.replaceWith(newBag);
+
+  oldCard.style.animation = 'none';
+  oldCard.style.opacity = '0';
+  oldCard.style.transform = 'translateY(28px) scale(.94)';
+  void oldCard.offsetWidth;
+  oldCard.style.animation = 'cardReveal .8s cubic-bezier(.2,.8,.2,1) 2.45s forwards';
+
+  formMessage.textContent = '';
+});
+
+  </script>
+</body>
+</html>
